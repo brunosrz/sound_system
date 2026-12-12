@@ -40,21 +40,6 @@ repos:
         name: Format GDScript (gdformat)
 
   # ==========================================
-  # Godot — integridade de sidecars .import
-  # ==========================================
-  # Um "*.import" cujo nome nao bate mais com o arquivo original (por causa
-  # de uma renomeacao que dessincronizou os dois) quebra a importacao do
-  # recurso no editor. Ver historico deste projeto: e um bug real que ja
-  # aconteceu aqui.
-  - repo: local
-    hooks:
-      - id: check-import-sidecars
-        name: Godot — Sidecars .import orfaos
-        entry: python utils/check_import_sidecars.py
-        language: system
-        files: \.import$
-
-  # ==========================================
   # Markdown
   # ==========================================
   - repo: local

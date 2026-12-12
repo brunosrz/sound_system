@@ -1,13 +1,5 @@
 @tool
-
-
-
-
-
-
-
-extends Resource
 class_name AudioManifest
+extends Resource
 
-@export var music_data: Dictionary = {}
 @export var sfx_data: Dictionary = {}
