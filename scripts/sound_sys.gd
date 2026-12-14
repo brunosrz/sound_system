@@ -66,10 +66,12 @@ func _on_play_sfx_requested(
 	var sound_ids: Array = _sfx_library[sfx_key]
 	if sound_ids.is_empty():
 		return
-	var uid := str(sound_ids.pick_random())
-	var resource_path := ResourceUID.get_id_path(ResourceUID.text_to_id(uid))
+	var sound_reference := str(sound_ids.pick_random())
+	var resource_path := sound_reference
+	if not sound_reference.begins_with("res://"):
+		resource_path = ResourceUID.get_id_path(ResourceUID.text_to_id(sound_reference))
 	if resource_path.is_empty():
-		push_warning("SoundSys: SFX resource is missing: %s" % uid)
+		push_warning("SoundSys: SFX resource is missing: %s" % sound_reference)
 		return
 	var stream := load(resource_path) as AudioStream
 	if stream == null:
